@@ -1,35 +1,31 @@
 ---
+import CopyLink from "./CopyLink";
 import CheckIcon from "./check.svg";
 import LinkIcon from "./link.svg";
 
 interface Props {
 	label: string;
-	hash?: string;
 }
 
-const { label, hash } = Astro.props;
+const { label } = Astro.props;
+
+// 共有用の正規URL。og:urlと同じくAstro.url(ビルド時はsite基準)から作る。
+// クライアントでlocationから作ると*.pages.devやプレビュー経由のドメインを拾い、
+// アイランドからog:urlのmetaを探すと自分の外のDOMに依存するため、サーバーで決めて渡す。
+// 末尾のスラッシュはルート以外では除く
+const page = Astro.url;
+const path = page.pathname === "/" ? "/" : page.pathname.replace(/\/$/, "");
+const url = `${page.origin}${path}`;
 ---
 
-<!-- コピー後はwrapperにdata-state(copied/failed)が付き、アイコンとツールチップが切り替わる(copy-link.ts) -->
+{/* コピー後はアイランド内の.copy-link-stateにdata-state(copied/failed)が付き、アイコンとツールチップが切り替わる(CopyLink.tsx)。
+    外側のdivはスコープ付きセレクタの起点とツールチップの位置の基準 */}
 <div class="copy-link">
-	<button
-		type="button"
-		class="btn btn-ghost btn-xs btn-circle"
-		data-copy-link={hash ?? ""}
-		aria-label={label}
-	>
-		<LinkIcon class="icon-link" aria-hidden="true" />
-		<CheckIcon class="icon-check" aria-hidden="true" />
-	</button>
-	<span class="tip tip-hover" aria-hidden="true">リンクをコピー</span>
-	<span class="tip tip-copied" data-copied-tip aria-hidden="true">コピーしました</span>
-	<span class="sr-only" role="status" data-copy-status></span>
+	<CopyLink client:visible label={label} url={url}>
+		<LinkIcon slot="link-icon" class="icon-link" aria-hidden="true" />
+		<CheckIcon slot="check-icon" class="icon-check" aria-hidden="true" />
+	</CopyLink>
 </div>
-
-<script>
-	import { setupCopyLinkButtons } from "./copy-link";
-	setupCopyLinkButtons();
-</script>
 
 <style>
 	.copy-link {
@@ -37,7 +33,7 @@ const { label, hash } = Astro.props;
 	}
 
 	/* アイコン色の60%は非テキストのコントラスト3:1(WCAG 1.4.11)をライトテーマのbase-200上でも満たす下限付近 */
-	button {
+	.copy-link :global(button) {
 		display: inline-grid;
 		place-content: center;
 		color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
@@ -47,27 +43,27 @@ const { label, hash } = Astro.props;
 				color: var(--color-base-content);
 			}
 		}
+	}
 
-		/* 2つのアイコンを同じセルに重ね、回転しながら入れ替える */
-		& > :global(svg) {
-			grid-area: 1 / 1;
-			width: 1rem;
-			height: 1rem;
+	/* 2つのアイコンを同じセルに重ね、回転しながら入れ替える */
+	.copy-link :global(svg) {
+		grid-area: 1 / 1;
+		width: 1rem;
+		height: 1rem;
 
-			@media (prefers-reduced-motion: no-preference) {
-				transition-property: rotate, opacity;
-				transition-duration: 0.2s;
-				transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-			}
-		}
-
-		& > :global(.icon-check) {
-			opacity: 0;
-			rotate: 45deg;
+		@media (prefers-reduced-motion: no-preference) {
+			transition-property: rotate, opacity;
+			transition-duration: 0.2s;
+			transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 		}
 	}
 
-	.copy-link[data-state="copied"] {
+	.copy-link :global(.icon-check) {
+		opacity: 0;
+		rotate: 45deg;
+	}
+
+	.copy-link :global([data-state="copied"]) {
 		& :global(.icon-link) {
 			opacity: 0;
 			rotate: -45deg;
@@ -79,7 +75,7 @@ const { label, hash } = Astro.props;
 		}
 	}
 
-	.tip {
+	.copy-link :global(.tip) {
 		position: absolute;
 		bottom: 100%;
 		left: 50%;
@@ -98,22 +94,22 @@ const { label, hash } = Astro.props;
 	}
 
 	@media (hover: hover) {
-		.copy-link:hover .tip-hover {
+		.copy-link:hover :global(.tip-hover) {
 			opacity: 1;
 		}
 	}
 
-	.copy-link:has(:focus-visible) .tip-hover {
+	.copy-link:has(:focus-visible) :global(.tip-hover) {
 		opacity: 1;
 	}
 
 	/* クリックした瞬間とコピー後は「リンクをコピー」を隠し、コピー後は結果を出す */
-	.copy-link:active .tip-hover,
-	.copy-link[data-state] .tip-hover {
+	.copy-link:active :global(.tip-hover),
+	.copy-link :global([data-state] .tip-hover) {
 		opacity: 0;
 	}
 
-	.copy-link[data-state] .tip-copied {
+	.copy-link :global([data-state] .tip-copied) {
 		opacity: 1;
 	}
 </style>

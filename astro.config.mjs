@@ -2,6 +2,7 @@
 
 import cloudflare from "@astrojs/cloudflare";
 import { satteri } from "@astrojs/markdown-satteri";
+import solid from "@astrojs/solid-js";
 import { transformerRenderIndentGuides } from "@shikijs/transformers";
 import { defineConfig, fontProviders } from "astro/config";
 import { defineHastPlugin } from "satteri";
@@ -35,6 +36,8 @@ export default defineConfig({
 		// 全ページ静的なので、workerdで動かない事故をビルドで検出できなくなるデメリットは実質ない
 		prerenderEnvironment: "node",
 	}),
+
+	integrations: [solid()],
 
 	image: {
 		// 記事で紹介する外部サイトのog:image(src/blog/link-preview.ts)をビルド時に取り込む。

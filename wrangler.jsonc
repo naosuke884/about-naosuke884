@@ -1,6 +1,9 @@
 {
 	"compatibility_date": "2026-03-17",
-	"compatibility_flags": ["global_fetch_strictly_public"],
+	// nodejs_alsは、@astrojs/solid-jsのレンダラーがnode:async_hooksをimportするため。
+	// dev専用にしないのは、アダプターがdev用のworker設定を差し込む口を自前で上書きしていて、残る手段のenv.devではcompatibility_flagsを二重管理になるため。
+	// nodejs_compatにしないのは、Node API全体のpolyfillが入り、使わないものまでworkerに載るため
+	"compatibility_flags": ["global_fetch_strictly_public", "nodejs_als"],
 	"name": "about-naosuke884",
 	// カスタムドメイン。デプロイ時にDNSレコードと証明書が自動設定される
 	"routes": [{ "pattern": "hayashi-naoki.com", "custom_domain": true }],
