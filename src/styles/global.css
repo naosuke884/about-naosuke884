@@ -317,6 +317,14 @@
 		margin-inline: auto;
 	}
 
+	/* セクションの見出しと、それに添える要素(読んだ本のドットなど)を並べる行 */
+	.heading-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 1.5rem;
+	}
+
 	.link {
 		text-decoration-line: underline;
 

@@ -3,18 +3,25 @@ import SectionHeading from "../../components/section-heading/SectionHeading.astr
 
 interface Props {
 	id: string;
-	title: string;
+	/**
+	 * 見出しの文言。省略すると見出しの行を描画しない。見出しの行に本文のアイランドと状態を共有する要素を並べるときは、
+	 * 見出しの行ごとアイランド側で描画する
+	 */
+	title?: string;
 }
 
 const { id, title } = Astro.props;
 ---
 
+{/* 見出しの行に添える要素を名前付きスロットで受けないのは、その要素が本文のアイランドと状態を共有するとき
+    (カルーセルとドット)に、別のアイランドに分かれてDOMを探し合うことになるため */}
 <section id={id} class="section-px">
 	<div class="content">
-		<div class="heading-row">
-			<SectionHeading>{title}</SectionHeading>
-			<slot name="heading-extra" />
-		</div>
+		{title && (
+			<div class="heading-row">
+				<SectionHeading>{title}</SectionHeading>
+			</div>
+		)}
 		<slot />
 	</div>
 </section>
@@ -22,12 +29,5 @@ const { id, title } = Astro.props;
 <style>
 	section {
 		padding-block: 2rem;
-	}
-
-	.heading-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		margin-bottom: 1.5rem;
 	}
 </style>

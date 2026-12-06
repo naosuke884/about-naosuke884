@@ -1,41 +1,53 @@
 ---
 import { Image } from "astro:assets";
+import SectionHeading from "../../../components/section-heading/SectionHeading.astro";
 import Section from "../../components/Section.astro";
+import Carousel from "./Carousel";
 import { books } from "./data";
 import MemoIcon from "./memo.svg";
 ---
 
-<Section id="books" title="読んだ本">
-	<div slot="heading-extra" class="dots" aria-hidden="true" data-books-dots>
-		{books.map(() => <span />)}
+{/* ドットはスクロール位置で変わるので、見出しの行ごとアイランドで描画する */}
+<Section id="books">
+	<div class="books">
+		{/* ドットはハイドレートして要否を測るまで隠れている。client:visibleにしないのは、見えてから測り始めると
+		    スクロールが要る幅でもドットが遅れて現れるため。client:loadにしないのは、ハイドレート前も
+		    スクロールと表紙のモーダルは動き、急ぐ理由が無いため */}
+		<Carousel client:idle count={books.length}>
+			<SectionHeading slot="heading">読んだ本</SectionHeading>
+			{books.map((book) => (
+				<div class="carousel-item">
+					{/* 表紙全体を感想メモのモーダルを開くボタンにする。出版社ページへのリンクはモーダル内に置く。
+					    開くのはInvoker Commands（commandfor/command）に任せ、JSを持たない。
+					    ポリフィルを入れないのは、未対応のブラウザ（Safari 26.2未満など）を対象外としたため */}
+					<button
+						type="button"
+						class="cover"
+						commandfor={`book-modal-${book.id}`}
+						command="show-modal"
+						aria-haspopup="dialog"
+						aria-label={`「${book.title}」の感想メモ`}
+					>
+						<Image
+							src={book.cover}
+							alt=""
+							width={128}
+							height={176}
+							densities={[1, 2]}
+						/>
+						{/* 感想メモがあることを示す左下の扇形（四分円）の目印。独立したボタンにはせず表紙ボタンの一部とし、
+						    hoverのオーバーレイ(::after)より手前に出すためz-indexで重ねる */}
+						<span class="memo-mark" aria-hidden="true">
+							<MemoIcon />
+						</span>
+					</button>
+				</div>
+			))}
+		</Carousel>
 	</div>
-	<div class="carousel" data-books-carousel>
-		{books.map((book) => (
-			<div class="carousel-item">
-				{/* 表紙全体を感想メモのモーダルを開くボタンにする。出版社ページへのリンクはモーダル内に置く */}
-				<button
-					type="button"
-					class="cover"
-					data-book-modal-trigger={book.id}
-					aria-haspopup="dialog"
-					aria-label={`「${book.title}」の感想メモ`}
-				>
-					<Image
-						src={book.cover}
-						alt=""
-						width={128}
-						height={176}
-						densities={[1, 2]}
-					/>
-					{/* 感想メモがあることを示す左下の扇形（四分円）の目印。独立したボタンにはせず表紙ボタンの一部とし、
-					    hoverのオーバーレイ(::after)より手前に出すためz-indexで重ねる */}
-					<span class="memo-mark" aria-hidden="true">
-						<MemoIcon />
-					</span>
-				</button>
-			</div>
-		))}
-	</div>
+	{/* 閉じるのは<form method="dialog">とEscに任せる（フォーカスは開いたボタンにブラウザが戻す）。
+	    ✕をcommand="close"にしないのは、背景クリックで閉じるclosedby="any"がSafariに無く背景はフォームで閉じるため、
+	    閉じ方をフォームに揃える */}
 	{books.map((book) => (
 		<dialog
 			id={`book-modal-${book.id}`}
@@ -71,43 +83,38 @@ import MemoIcon from "./memo.svg";
 	))}
 </Section>
 
-<script>
-	import { setupBooksCarouselDots } from "./carousel-dots";
-	import { setupBooksModal } from "./modal";
-	setupBooksCarouselDots();
-	setupBooksModal();
-</script>
-
 <style>
-	.dots {
+	/* ドットとスクロール領域はSolid（Carousel.tsx）の出力でスコープが付かないため、
+	   .booksを起点に:global()で当てる */
+	.books :global(.dots) {
 		display: flex;
 		align-items: center;
 		gap: 0.375rem;
+	}
 
-		&[data-hidden] {
-			visibility: hidden;
-		}
+	.books :global(.dots[data-hidden]) {
+		visibility: hidden;
+	}
 
-		& > span {
-			width: 0.5rem;
-			height: 0.5rem;
-			border-radius: 9999px;
-			background-color: color-mix(
-				in oklab,
-				var(--color-base-content) 20%,
-				transparent
-			);
-			transition: var(--transition-colors);
+	.books :global(.dot) {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 9999px;
+		background-color: color-mix(
+			in oklab,
+			var(--color-base-content) 20%,
+			transparent
+		);
+		transition: var(--transition-colors);
+	}
 
-			&[data-active] {
-				background-color: var(--color-base-content);
-			}
-		}
+	.books :global(.dot[data-active]) {
+		background-color: var(--color-base-content);
 	}
 
 	/* 上下左右のpaddingは、フォーカスリングがスクロール領域で切れないようにする余白。
 	   同じ分のネガティブマージンで位置を戻す */
-	.carousel {
+	.books :global(.carousel) {
 		display: inline-flex;
 		gap: 1.5rem;
 		width: 100%;
