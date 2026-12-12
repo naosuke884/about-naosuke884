@@ -7,6 +7,10 @@ import { transformerRenderIndentGuides } from "@shikijs/transformers";
 import { defineConfig, fontProviders } from "astro/config";
 import { defineHastPlugin } from "satteri";
 import { markdownTablesPlugin } from "./src/blog/markdown-tables.ts";
+import {
+	FAMILY as JAPANESE_FONT_FAMILY,
+	japaneseFont,
+} from "./src/integrations/japanese-font.ts";
 
 // 記事本文の外部リンクを別タブで開く
 const externalLinksPlugin = defineHastPlugin({
@@ -37,7 +41,7 @@ export default defineConfig({
 		prerenderEnvironment: "node",
 	}),
 
-	integrations: [solid()],
+	integrations: [solid(), japaneseFont()],
 
 	image: {
 		// 記事で紹介する外部サイトのog:image(src/blog/link-preview.ts)をビルド時に取り込む。
@@ -63,6 +67,11 @@ export default defineConfig({
 			weights: ["400 700"],
 			styles: ["normal"],
 			subsets: ["latin"],
+			// 日本語はInterに無いので、次の和文フォントで表示される。
+			// 和文フォントはGoogle providerで読み込まず、ビルド時にサブセット化して自前で配信する
+			// (src/integrations/japanese-font.ts)。Googleのunicode-range分割では、
+			// サイトで使わない文字も含む塊ごと取りに行くことになるため
+			fallbacks: [JAPANESE_FONT_FAMILY, "sans-serif"],
 		},
 	],
 

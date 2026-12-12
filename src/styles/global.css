@@ -119,7 +119,7 @@
 		line-height: 1.5;
 		-webkit-text-size-adjust: 100%;
 		tab-size: 4;
-		/* 日本語はシステムフォントに任せる */
+		/* --font-interのフォールバックに和文フォントが入っている(astro.config.mjs) */
 		font-family: var(--font-inter), sans-serif;
 		-webkit-tap-highlight-color: transparent;
 	}
