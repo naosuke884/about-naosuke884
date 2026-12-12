@@ -4,9 +4,8 @@ import { createRequire } from "node:module";
 import type { AstroIntegration } from "astro";
 import subsetFont from "subset-font";
 
-// 日本語の本文フォント。英数字はInter(astro.config.mjsのfonts)が受け持ち、
-// InterのfallbacksにこのFAMILYを並べて、Interに無い文字だけがこちらで表示される
-export const FAMILY = "Zen Kaku Gothic New";
+// サイトの本文フォント。日本語も英数字もこのフォントで表示する(global.cssのfont-family)
+const FAMILY = "Zen Kaku Gothic New";
 
 // サイトで使う太さ。600(見出しなど)はZen Kaku Gothic Newに無く、ブラウザが700を当てる
 const WEIGHTS = {
@@ -16,7 +15,7 @@ const WEIGHTS = {
 } as const;
 
 // ページを開いてすぐ使う本文の太さだけ先読みする。
-// 全部先読みするとInterや画像の読み込みと帯域を取り合う
+// 全部先読みすると画像の読み込みと帯域を取り合う
 const PRELOAD_WEIGHT = 400;
 
 // devのフォント配信パス

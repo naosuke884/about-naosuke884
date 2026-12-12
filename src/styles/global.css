@@ -119,8 +119,9 @@
 		line-height: 1.5;
 		-webkit-text-size-adjust: 100%;
 		tab-size: 4;
-		/* --font-interのフォールバックに和文フォントが入っている(astro.config.mjs) */
-		font-family: var(--font-inter), sans-serif;
+		/* 英数字も和文フォントで表示する。欧文フォントを先に並べると、1つの文の中で書体が混ざるため。
+		   @font-faceはsrc/integrations/japanese-font.tsが出す */
+		font-family: "Zen Kaku Gothic New", sans-serif;
 		-webkit-tap-highlight-color: transparent;
 	}
 
