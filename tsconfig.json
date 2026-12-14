@@ -1,6 +1,9 @@
 {
 	"extends": "astro/tsconfigs/strict",
-	"include": [".astro/types.d.ts", "**/*", "./worker-configuration.d.ts"],
+	// cf workers types が生成する.cloudflare/types/index.d.tsは含めない。
+	// Workersランタイムの型がグローバルのDOM型(Element.beforeなど)を上書きし、クライアントのコードが型エラーになるため。
+	// srcではEnvを使っていないので、含めなくても困らない
+	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
 		"jsx": "preserve",
