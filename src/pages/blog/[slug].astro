@@ -182,24 +182,29 @@ const formattedUpdated =
 		color: var(--color-base-content);
 	}
 
-	/* 番号や印は付けず、h3はファイルツリーのような線でh2の下にぶら下げる */
+	/* 番号や印は付けず、h3はファイルツリーのような線でh2の下にぶら下げる。
+	   折り返した行と次の項目を見分けられるよう、項目の中の行間は詰め、項目の間は広げる。
+	   下線を1行目だけにする手もあるが、リンクの範囲が見た目と食い違うので余白で分ける */
 	.toc ol {
+		--toc-item-gap: 0.5rem;
+
 		list-style: none;
 		margin-top: 0.5rem;
 		display: grid;
-		gap: 0.25rem;
+		gap: var(--toc-item-gap);
+		line-height: 1.45;
 	}
 
 	.toc ol ol {
 		gap: 0;
-		margin-top: 0.25rem;
+		margin-top: var(--toc-item-gap);
 		padding-inline-start: 0.25rem;
 		color: var(--color-muted);
 
 		& li {
 			position: relative;
 			padding-inline-start: 1rem;
-			padding-bottom: 0.25rem;
+			padding-bottom: var(--toc-item-gap);
 
 			/* 幹の縦線。次の項目へつなぐので最後の項目には引かない。
 			   項目の間で切れないよう、余白も項目の内側(padding)で取る */
@@ -228,12 +233,12 @@ const formattedUpdated =
 			/* h2の文字のすぐ下から線を始める */
 			&:first-child {
 				&::before {
-					top: -0.25rem;
+					top: calc(-1 * var(--toc-item-gap));
 				}
 
 				&::after {
-					top: -0.25rem;
-					height: calc(0.5lh + 0.25rem);
+					top: calc(-1 * var(--toc-item-gap));
+					height: calc(0.5lh + var(--toc-item-gap));
 				}
 			}
 
