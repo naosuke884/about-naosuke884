@@ -182,49 +182,65 @@ const formattedUpdated =
 		color: var(--color-base-content);
 	}
 
-	/* h2を縦線の上の点でつなぎ、h3は点を付けずに下に並べる */
+	/* 番号や印は付けず、h3はファイルツリーのような線でh2の下にぶら下げる */
 	.toc ol {
 		list-style: none;
-		margin-top: 0.75rem;
-	}
-
-	.toc > ol > li {
-		position: relative;
-		padding-inline-start: 1.5rem;
-		padding-bottom: 0.75rem;
-
-		&:last-child {
-			padding-bottom: 0;
-		}
-
-		/* 点は見出しが折り返しても1行目の高さに揃える */
-		&::before {
-			content: "";
-			position: absolute;
-			z-index: 1;
-			inset-inline-start: 0.3rem;
-			top: calc((1lh - 0.5rem) / 2);
-			width: 0.5rem;
-			height: 0.5rem;
-			border-radius: 50%;
-			background: var(--color-primary);
-		}
-
-		/* 線は自分の点の中心から次の項目の点の中心まで引く */
-		&:not(:last-child)::after {
-			content: "";
-			position: absolute;
-			inset-inline-start: calc(0.55rem - 0.5px);
-			top: 0.5lh;
-			bottom: -0.5lh;
-			width: 1px;
-			background: var(--color-base-300);
-		}
+		margin-top: 0.5rem;
+		display: grid;
+		gap: 0.25rem;
 	}
 
 	.toc ol ol {
-		margin-top: 0.15rem;
+		gap: 0;
+		margin-top: 0.25rem;
+		padding-inline-start: 0.25rem;
 		color: var(--color-muted);
+
+		& li {
+			position: relative;
+			padding-inline-start: 1rem;
+			padding-bottom: 0.25rem;
+
+			/* 幹の縦線。次の項目へつなぐので最後の項目には引かない。
+			   項目の間で切れないよう、余白も項目の内側(padding)で取る */
+			&:not(:last-child)::before {
+				content: "";
+				position: absolute;
+				inset-inline-start: 0;
+				top: 0;
+				bottom: 0;
+				border-inline-start: 1px solid var(--color-base-300);
+			}
+
+			/* 幹から1行目の中ほどへ曲がって入る枝。見出しが折り返しても1行目に付く */
+			&::after {
+				content: "";
+				position: absolute;
+				inset-inline-start: 0;
+				top: 0;
+				width: 0.6rem;
+				height: 0.5lh;
+				border-inline-start: 1px solid var(--color-base-300);
+				border-bottom: 1px solid var(--color-base-300);
+				border-end-start-radius: 0.45rem;
+			}
+
+			/* h2の文字のすぐ下から線を始める */
+			&:first-child {
+				&::before {
+					top: -0.25rem;
+				}
+
+				&::after {
+					top: -0.25rem;
+					height: calc(0.5lh + 0.25rem);
+				}
+			}
+
+			&:last-child {
+				padding-bottom: 0;
+			}
+		}
 	}
 
 	.toc a {
