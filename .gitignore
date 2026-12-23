@@ -31,3 +31,4 @@ pnpm-debug.log*
 # local data
 data/
 .yomiyasu/
+.wrangler/
