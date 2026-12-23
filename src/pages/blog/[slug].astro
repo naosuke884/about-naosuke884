@@ -182,14 +182,49 @@ const formattedUpdated =
 		color: var(--color-base-content);
 	}
 
+	/* h2を縦線の上の点でつなぎ、h3は点を付けずに下に並べる */
 	.toc ol {
-		list-style: decimal;
-		padding-inline-start: 1.5rem;
-		margin-top: 0.5rem;
+		list-style: none;
+		margin-top: 0.75rem;
 	}
 
-	.toc li::marker {
-		color: var(--color-primary);
+	.toc > ol > li {
+		position: relative;
+		padding-inline-start: 1.5rem;
+		padding-bottom: 0.75rem;
+
+		&:last-child {
+			padding-bottom: 0;
+		}
+
+		/* 点は見出しが折り返しても1行目の高さに揃える */
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: 1;
+			inset-inline-start: 0.3rem;
+			top: calc((1lh - 0.5rem) / 2);
+			width: 0.5rem;
+			height: 0.5rem;
+			border-radius: 50%;
+			background: var(--color-primary);
+		}
+
+		/* 線は自分の点の中心から次の項目の点の中心まで引く */
+		&:not(:last-child)::after {
+			content: "";
+			position: absolute;
+			inset-inline-start: calc(0.55rem - 0.5px);
+			top: 0.5lh;
+			bottom: -0.5lh;
+			width: 1px;
+			background: var(--color-base-300);
+		}
+	}
+
+	.toc ol ol {
+		margin-top: 0.15rem;
+		color: var(--color-muted);
 	}
 
 	.toc a {
