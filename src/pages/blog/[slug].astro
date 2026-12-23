@@ -488,57 +488,20 @@ const formattedUpdated =
 		zoom: var(--table-zoom, 1);
 	}
 
-	/* 罫線はborder-collapseで重ねず、各セルが右と下(1列目は左も)を持つ。
-	   collapseだと線が表の側に描かれ、横スクロールで固定した1列目の線が消えたり、後ろの列の線が透けたりするため */
 	:is(.blog-body, .table-modal-body) :global(table) {
 		min-width: 100%;
 		font-size: var(--text-small);
 		line-height: var(--text-small--line-height);
-		border-collapse: separate;
-		border-spacing: 0;
-		border-top: 1px solid var(--color-base-300);
+		border-collapse: collapse;
 	}
 
 	/* ラベルの列は折り返さず中身の幅に詰める */
 	:is(.blog-body, .table-modal-body) :global(:is(th, td)) {
 		white-space: nowrap;
-		border-inline-end: 1px solid var(--color-base-300);
-		border-bottom: 1px solid var(--color-base-300);
+		border: 1px solid var(--color-base-300);
 		padding: 0.5rem 0.75rem;
 		text-align: start;
 		vertical-align: top;
-	}
-
-	/* 横スクロールしても行の見出しが読めるよう、1列目を左に固定する。
-	   文章の列(.table-wide)は固定しない。幅を取るので、狭い画面では固定した列だけで画面が埋まるため */
-	:is(.blog-body, .table-modal-body) :global(tr > :first-child) {
-		border-inline-start: 1px solid var(--color-base-300);
-	}
-
-	:is(.blog-body, .table-modal-body) :global(tr > :first-child:not(.table-wide)) {
-		position: sticky;
-		inset-inline-start: 0;
-		z-index: 1;
-		/* 後ろを流れる列が透けないよう、見た目の同じ不透明な色にする */
-		background: var(--color-base-100);
-	}
-
-	:is(.blog-body, .table-modal-body) :global(tr > th:first-child:not(.table-wide)) {
-		background: color-mix(in srgb, var(--color-base-content) 6%, var(--color-base-100));
-	}
-
-	/* スクロールして固定した列の後ろに中身が隠れている間だけ、境目に影を落とす。
-	   scroll-stateに対応していないブラウザでは影が出ないだけで、固定はそのまま効く */
-	.blog-body :global(.table-scroll),
-	.table-modal-body {
-		container-type: scroll-state;
-	}
-
-	@container scroll-state(scrollable: inline-start) {
-		:is(.blog-body, .table-modal-body) :global(tr > :first-child:not(.table-wide)) {
-			box-shadow: 0.5rem 0 0.5rem -0.5rem
-				color-mix(in oklch, var(--color-base-content) 25%, transparent);
-		}
 	}
 
 	/* 文章の列(markdown-tables.tsが文字数で判定)は折り返し、下限を持たせる。
