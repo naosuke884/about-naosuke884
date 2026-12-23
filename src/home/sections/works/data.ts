@@ -14,7 +14,7 @@ export const works: Work[] = [
 		title: "poi",
 		// poi側で配信している実物のfaviconを参照し、常に最新に保つ
 		icon: "https://poinote.app/icon.svg",
-		summary: "30日で消えるメモ帳Webアプリ。",
+		summary: "メモの一時置き場のWebアプリ。消し忘れたメモも30日で消える。",
 		url: "https://poinote.app/",
 	},
 	{
