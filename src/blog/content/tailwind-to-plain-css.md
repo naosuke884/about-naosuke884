@@ -2,6 +2,7 @@
 title: TailwindとdaisyUIをやめて素のCSSに戻した
 date: 2026-11-22
 description: AIに直してもらううちに、daisyUIの内部仕様に合わせた回避策が溜まってきた。そこで、このサイトのスタイルをTailwindとdaisyUIから素のCSSに移行した。
+author: ai
 emoji: 🎨
 ---
 

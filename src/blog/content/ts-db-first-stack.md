@@ -3,6 +3,7 @@ title: TypeScriptでDBファーストな技術スタックを組む
 date: 2026-09-27
 updated: 2026-11-08
 description: dbmate・kysely-codegen・Kysely・DBのViewを組み合わせて、SQLのスキーマを正としてTypeScriptの型を作る構成について。
+author: ai
 emoji: 🗄️
 toc: true
 ---

@@ -2,6 +2,7 @@
 title: Claude Codeの/voiceを使ってみた
 date: 2026-11-08
 description: Handyで音声入力をしていたけど誤検出が多かった。Claude Code内蔵の/voiceを使ったら割とうまくいった。
+author: human
 emoji: 🎤
 ---
 

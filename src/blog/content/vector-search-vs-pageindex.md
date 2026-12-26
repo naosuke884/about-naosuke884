@@ -3,6 +3,7 @@ title: ベクトル検索RAGとツリー検索RAGを比較してみた
 date: 2026-11-07
 updated: 2026-11-08
 description: ベクトル検索を使ったRAGと、LLMに文書の目次ツリーを上からたどらせるツリー検索RAGを、検索性能・料金・速度で比較してみた。
+author: ai
 emoji: 🔍
 toc: true
 ---

@@ -3,6 +3,7 @@ title: メモの一時置き場poiの紹介
 date: 2026-12-23
 updated: 2026-12-26
 description: あとで片付けるメモを置いておき、消し忘れても30日で消えるメモアプリpoiについて紹介する
+author: human
 emoji: 🗒️
 toc: true
 ---
