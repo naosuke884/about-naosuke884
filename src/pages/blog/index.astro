@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import AuthorTag from "../../blog/AuthorTag.astro";
 import { formatDate } from "../../blog/entries";
 import SectionHeading from "../../components/section-heading/SectionHeading.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -23,9 +24,12 @@ const entries = (await getCollection("blog")).toSorted(
 								{entry.data.emoji}
 							</span>
 							<div class="text">
-								<time datetime={formatDate(entry.data.date)} class="text-small">
-									{formatDate(entry.data.date)}
-								</time>
+								<div class="meta">
+									<time datetime={formatDate(entry.data.date)} class="text-small">
+										{formatDate(entry.data.date)}
+									</time>
+									<AuthorTag author={entry.data.author} />
+								</div>
 								{/* liをaにはできないため、リンクの::afterを行全体に広げてクリック領域にする */}
 								<a href={`/blog/${entry.id}/`} class="row-link">
 									<span class="title">{entry.data.title}</span>
@@ -65,6 +69,14 @@ const entries = (await getCollection("blog")).toSorted(
 		flex-direction: column;
 		gap: 0.25rem;
 		min-width: 0;
+	}
+
+	/* 狭い画面で日付とタグが入りきらないときは、タグを次の行に送る */
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.5rem;
 	}
 
 	time {

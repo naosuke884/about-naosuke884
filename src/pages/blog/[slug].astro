@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import AuthorTag from "../../blog/AuthorTag.astro";
 import { formatDate, getBlogStaticPaths } from "../../blog/entries";
 import LinkPreviewCard from "../../blog/LinkPreviewCard.astro";
 import ExpandIcon from "../../blog/table-expand.svg";
@@ -10,7 +11,7 @@ export const getStaticPaths = getBlogStaticPaths;
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title, description, date, updated, emoji, externalUrl, toc } =
+const { title, description, date, updated, author, emoji, externalUrl, toc } =
 	entry.data;
 
 // h3は直前のh2の下に入れ子にする。h2より前のh3は親がないので目次に出さない
@@ -55,6 +56,7 @@ const formattedUpdated =
 							</span>
 						)
 					}
+					<AuthorTag author={author} />
 					<CopyLinkButton label="この記事へのリンクをコピー" />
 				</div>
 			</header>
@@ -149,10 +151,18 @@ const formattedUpdated =
 		line-height: 1;
 	}
 
+	/* 更新日のある記事は、狭い画面だと日付・タグ・コピーボタンが1行に入りきらないので折り返す。
+	   日付や「(更新 …)」の途中では切らず、項目の間で折り返す */
 	.meta {
 		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.25rem 0.5rem;
+
+		& > .text-small {
+			white-space: nowrap;
+		}
 	}
 
 	time {

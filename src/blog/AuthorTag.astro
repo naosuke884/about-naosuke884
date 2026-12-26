@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+	author: CollectionEntry<"blog">["data"]["author"];
+}
+
+const { author } = Astro.props;
+
+const labels = {
+	ai: "AIメイン",
+	human: "人間メイン",
+} satisfies Record<Props["author"], string>;
+---
+
+<span class="author-tag text-small">{labels[author]}</span>
+
+<style>
+	/* 日付と同じ行に並べるので、文字サイズは日付と揃え、枠と背景の色面だけで日付と分ける。
+	   primary色にしないのは、リンクと紛れるため */
+	.author-tag {
+		display: inline-block;
+		padding-inline: 0.5rem;
+		border-radius: var(--radius-field);
+		background-color: var(--color-base-200);
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+</style>
