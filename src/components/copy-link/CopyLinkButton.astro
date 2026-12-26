@@ -91,6 +91,13 @@ const url = `${page.origin}${path}`;
 		pointer-events: none;
 		opacity: 0;
 		transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+		/* 狭い画面ではボタンが右端に寄り、中央揃えだと隠れている間も画面からはみ出して横スクロールが出る */
+		@media (width < 48rem) {
+			right: 0;
+			left: auto;
+			translate: none;
+		}
 	}
 
 	@media (hover: hover) {
