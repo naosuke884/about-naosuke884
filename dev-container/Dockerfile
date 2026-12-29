@@ -4,7 +4,7 @@ FROM node:26-bookworm-slim
 # ビルド・テスト・dev サーバーだけをここで動かす(ホストからは dx コマンドで実行する)。
 # ソース(このリポジトリ)はホストと同じ絶対パスに bind mount する(WORKSPACE。dev-container/.env で渡す)
 #
-# python3 は npm パッケージのビルドスクリプトや bin/host-open の実行用。python-is-python3 で
+# python3 は npm パッケージのビルドスクリプト用。python-is-python3 で
 # `python` でも呼べるようにし、追加パッケージは下で作る ~/.venv に入れる(システムの pip は
 # PEP 668 で使えないため python3-pip は入れない)。git は scripts/stamp-blog-dates.ts が
 # コミット予定の記事を git diff --cached で調べるのに使う
@@ -35,12 +35,6 @@ RUN mkdir -p /home/dev-container/.config \
         /home/dev-container/.cache/pip /home/dev-container/.npm \
     && chown -R dev-container:dev-container /home/dev-container/.config \
         /home/dev-container/.cache /home/dev-container/.npm
-
-# コンテナ内で開こうとした URL をホストのブラウザで開く(bin/host-open 参照)。
-# BROWSER を見るツール(wrangler login など)は compose の environment で、xdg-open を
-# 直接呼ぶツールはこの symlink で拾う(xdg-utils は入れていないので衝突しない)
-COPY bin/host-open /usr/local/bin/host-open
-RUN ln -s host-open /usr/local/bin/xdg-open
 
 USER dev-container
 

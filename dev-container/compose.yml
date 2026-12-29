@@ -30,10 +30,6 @@ services:
       - venv:/home/dev-container/.venv # pip install したパッケージを再ビルド後も残す
       - pip-cache:/home/dev-container/.cache/pip # pip のキャッシュ(全 dev コンテナで共有)
       - npm-cache:/home/dev-container/.npm # npm のキャッシュ(全 dev コンテナで共有)
-      # ホストの host-open.socket。ソケットは再作成で inode が変わるのでディレクトリごと
-      # mount する。up より前に socket を有効化しておくこと
-      # (無いと docker が root 所有で作ってしまい、socket unit が起動できなくなる)
-      - /run/user/1000/host-open:/run/host-open
     ports: # すべて 127.0.0.1 に限定(LAN には公開しない)
       - "127.0.0.1:4321:4321" # astro dev
       - "127.0.0.1:8787:8787" # wrangler dev / preview
@@ -43,8 +39,6 @@ services:
       PW_TEST_CONNECT_WS_ENDPOINT: ws://playwright:3000/
       # DNS 解決を IPv4 優先にする
       NODE_OPTIONS: --dns-result-order=ipv4first
-      # wrangler login など BROWSER を見るツールが開く URL をホストのブラウザへ転送する
-      BROWSER: host-open
 
   # ヘッドレスブラウザサーバー。dev からは ws://playwright:3000/ で接続。
   # ブラウザ側から dev サーバーへは dev コンテナの IP で開く(dev の中で
