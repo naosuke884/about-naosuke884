@@ -31,33 +31,22 @@ services:
       - ../../data:${WORKSPACE}/data
       - config:/home/dev-container/.config # wrangler / cloudflare / astro の設定など
       - venv:/home/dev-container/.venv # pip install したパッケージを再ビルド後も残す
+      # Playwright の Chromium。版は package-lock.json の playwright-core で決まり、
+      # 上げたら `dx npx playwright-core install chromium` で入れ直す
+      - ms-playwright:/home/dev-container/.cache/ms-playwright
       - pip-cache:/home/dev-container/.cache/pip # pip のキャッシュ(全 dev コンテナで共有)
       - npm-cache:/home/dev-container/.npm # npm のキャッシュ(全 dev コンテナで共有)
     ports: # すべて 127.0.0.1 に限定(LAN には公開しない)
       - "127.0.0.1:4321:4321" # astro dev
       - "127.0.0.1:8787:8787" # wrangler dev / preview
+    shm_size: 1gb # Chromium の /dev/shm 不足クラッシュ回避(既定の 64MB では足りないことがある)
     environment:
-      # playwright test / connect() がこのエンドポイントの
-      # ヘッドレスブラウザサーバーを自動で使う
-      PW_TEST_CONNECT_WS_ENDPOINT: ws://playwright:3000/
       # DNS 解決を IPv4 優先にする
       NODE_OPTIONS: --dns-result-order=ipv4first
 
-  # ヘッドレスブラウザサーバー。dev からは ws://playwright:3000/ で接続。
-  # ブラウザ側から dev サーバーへは dev コンテナの IP で開く(dev の中で
-  # `http://$(hostname -i):4321/`。astro dev は --host で 0.0.0.0 に listen している)。
-  # サービス名の http://dev:4321 は使えない: Vite が許可していないホスト名として 403 を返し、
-  # Chromium は .dev TLD の HSTS プリロードで https に上げてしまう
-  playwright:
-    build:
-      context: .
-      dockerfile: Dockerfile.playwright
-    init: true
-    ipc: host # Chromium の /dev/shm 不足クラッシュ回避(Playwright 公式推奨)
-    command: playwright run-server --port 3000 --host 0.0.0.0
-
 volumes:
   config:
+  ms-playwright:
   # 初回作成時にイメージの空の venv がコピーされる。Python のバージョンが変わったら
   # (FROM の Debian リリースを変えたとき)`docker volume rm about-naosuke884_venv` で作り直す
   venv:

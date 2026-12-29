@@ -31,10 +31,18 @@ WORKDIR ${WORKSPACE}
 # 先に dev-container 所有で作っておく
 # - ~/.config: wrangler / cloudflare / astro の設定やログイン状態
 # - ~/.cache/pip, ~/.npm: 全 dev コンテナで共有するキャッシュ
+# - ~/.cache/ms-playwright: Playwright の Chromium(版は package-lock.json で決まる。compose.yml 参照)
 RUN mkdir -p /home/dev-container/.config \
-        /home/dev-container/.cache/pip /home/dev-container/.npm \
+        /home/dev-container/.cache/pip /home/dev-container/.cache/ms-playwright \
+        /home/dev-container/.npm \
     && chown -R dev-container:dev-container /home/dev-container/.config \
         /home/dev-container/.cache /home/dev-container/.npm
+
+# Playwright はコンテナ内で Chromium を起動するので、その実行に要るシステムライブラリを入れる。
+# 入れるのは OS のパッケージの一覧だけで、版による違いはほとんど無いので版は固定しない
+# (ブラウザ本体は package-lock.json の版を ms-playwright volume に入れる)
+RUN npx -y playwright-core install-deps chromium \
+    && rm -rf /var/lib/apt/lists/* /root/.npm
 
 USER dev-container
 
