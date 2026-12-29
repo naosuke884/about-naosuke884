@@ -20,6 +20,14 @@ description: このリポジトリでgit commit・push・ブランチ作成・PR
 
 ## コミットメッセージ
 
-- Conventional Commits形式（`<type>: <subject>`）で書く。commit-msgフックのcommitlint（`@commitlint/config-conventional`）で検証される
+- Conventional Commits形式（`<type>: <subject>`）で書く
   - typeは `feat` / `fix` / `docs` / `style` / `refactor` / `perf` / `test` / `build` / `ci` / `chore` / `revert` のいずれか
 - subjectは日本語で書く
+
+## コミット前の確認
+
+git フックは使わないので、コミットする前に次を手で実行する。
+
+1. ブログ記事（`src/blog/content/*.md`）を追加・変更したときは、`git add` した後に `node scripts/stamp-blog-dates.ts` を実行し、日付を書き込まれた記事を `git add` し直す
+2. `npx biome check --fix .` を実行し、直された差分も `git add` する
+3. `npx astro check` が通ることを確かめる
