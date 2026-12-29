@@ -28,6 +28,6 @@ description: このリポジトリでgit commit・push・ブランチ作成・PR
 
 git フックは使わないので、コミットする前に次を手で実行する。
 
-1. ブログ記事（`src/blog/content/*.md`）を追加・変更したときは、`git add` した後に `node scripts/stamp-blog-dates.ts` を実行し、日付を書き込まれた記事を `git add` し直す
+1. ブログ記事（`src/blog/content/*.md`・`*.mdx`）を追加・変更したときは、`git add` した後に `node scripts/stamp-blog-dates.ts` を実行し、日付を書き込まれた記事を `git add` し直す
 2. `npx biome check --fix .` を実行し、直された差分も `git add` する
 3. `npx astro check` が通ることを確かめる
