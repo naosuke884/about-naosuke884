@@ -17,6 +17,7 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^15.0.0",
+		"@astrojs/mdx": "^8.2.1",
 		"@astrojs/solid-js": "^8.0.1",
 		"@solidjs/web": "^2.0.5",
 		"astro": "^7.5.3",

@@ -2,6 +2,7 @@
 
 import cloudflare from "@astrojs/cloudflare";
 import { satteri } from "@astrojs/markdown-satteri";
+import mdx from "@astrojs/mdx";
 import solid from "@astrojs/solid-js";
 import { transformerRenderIndentGuides } from "@shikijs/transformers";
 import { defineConfig } from "astro/config";
@@ -38,7 +39,7 @@ export default defineConfig({
 		prerenderEnvironment: "node",
 	}),
 
-	integrations: [solid(), japaneseFont()],
+	integrations: [solid(), mdx(), japaneseFont()],
 
 	image: {
 		// 記事で紹介する外部サイトのog:image(src/blog/link-preview.ts)をビルド時に取り込む。

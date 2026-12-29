@@ -23,7 +23,7 @@ const staged = execFileSync(
 		const [status, path] = line.split("\t");
 		return { status, path };
 	})
-	.filter(({ path }) => path.endsWith(".md"));
+	.filter(({ path }) => /\.mdx?$/.test(path));
 
 for (const { status, path } of staged) {
 	if (status !== "A" && status !== "M") continue;
