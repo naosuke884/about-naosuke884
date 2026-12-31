@@ -1,7 +1,7 @@
 ---
 title: メモの一時置き場poiの紹介
 date: 2026-12-23
-updated: 2026-12-26
+updated: 2026-12-31
 description: あとで片付けるメモを置いておき、消し忘れても30日で消えるメモアプリpoiについて紹介する
 author: human
 emoji: 🗒️
@@ -29,7 +29,7 @@ poiに書いたメモは30日で消えるので、あとの片付けを気にせ
 | ORM | [Drizzle ORM](https://orm.drizzle.team/) |
 | フロントエンド | [SolidJS](https://www.solidjs.com/) 2、[`@solidjs/router`](https://github.com/solidjs/solid-router)（ルーティング） |
 | スタイリング | [CSS Modules](https://github.com/css-modules/css-modules) |
-| Markdown関連 | [Lezer Markdown](https://github.com/lezer-parser/markdown)（解析）、[CodeMirror](https://codemirror.net/) 6（エディタ） |
+| Markdown関連 | [Lezer Markdown](https://code.haverbeke.berlin/lezer/markdown)（解析）、[CodeMirror](https://codemirror.net/) 6（エディタ） |
 | PWA | [`vite-plugin-pwa`](https://vite-pwa-org.netlify.app/)（インストール、オフラインでの閲覧） |
 | ビルド | [Vite+](https://viteplus.dev/) |
 | 単体テスト・統合テスト | [Vitest](https://vitest.dev/)、[fast-check](https://fast-check.dev/)（プロパティベーステスト） |
