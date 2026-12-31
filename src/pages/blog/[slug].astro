@@ -130,7 +130,7 @@ const formattedUpdated =
 </script>
 
 <!-- Markdown本文の最小スタイリング。<Content />の出力はスコープ対象外なので:global()で当てる。
-     文字サイズ・トーンはglobal.cssの@layer base(本文=--text-body/70%)に任せ、
+     文字サイズ・トーンはglobal.cssの@layer base(地の文=--text-body/base-content)に任せ、
      余白とリセットで消えた装飾だけ復元する -->
 <style>
 	article {
@@ -183,6 +183,7 @@ const formattedUpdated =
 		padding: 1rem 1.25rem;
 		border: 1px solid var(--color-base-300);
 		border-radius: var(--radius-field);
+		color: var(--color-muted);
 		font-size: var(--text-small);
 		line-height: var(--text-small--line-height);
 	}
@@ -326,7 +327,7 @@ const formattedUpdated =
 	}
 
 	/* 日本語のシステムフォントでは太さだけだと差が出にくいため、蛍光ペン風のマーカーを引く。
-	   文字色をフルトーンにすると見出しと紛れ、primary色にするとリンクと紛れるので色は変えない。
+	   地の文がすでにフルトーンなので文字色では強められず、primary色にするとリンクと紛れるので色は変えない。
 	   輪郭はSVG画像だとテーマ色(CSS変数)を参照できないため、不揃いなborder-radiusで手描きの縁を出し、
 	   書き始めと書き終わりのインク溜まりをグラデーションで重ねる */
 	:is(.blog-body, .table-modal-body) :global(strong) {
