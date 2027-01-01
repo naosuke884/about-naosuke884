@@ -1,14 +1,14 @@
 ---
-title: メモの一時置き場poiの紹介
+title: 溜まらないメモ帳poiの紹介
 date: 2026-12-23
-updated: 2026-12-31
+updated: 2027-01-01
 description: あとで片付けるメモを置いておき、消し忘れても30日で消えるメモアプリpoiについて紹介する
 author: human
 emoji: 🗒️
 toc: true
 ---
 
-[poi](https://poinote.app/) は、「メモの一時置き場」として作ったWebアプリです。
+[poi](https://poinote.app/) は、「溜まらないメモ帳」として作ったWebアプリです。
 
 ふと思いついたことを、すぐメモしたいときがあります。書き留める先には、スマホのメモアプリ、LINEのKeepメモ、[Notion](https://www.notion.com/)などがあります。ただ、その多くはメモが消えずに残るので、思いつきのメモがたまっていき、あとで整理するのが面倒になります。
 
